@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "components/ui/pixelact-ui/toast.tsx",
-      "content": "import { toast as sonnerToast } from \"sonner\";\nimport \"@/components/ui/pixelact-ui/styles/styles.css\";\n\nexport function toast(toast: string) {\n  return sonnerToast.custom((id) => <Toast id={id} title={toast} />);\n}\n\ninterface ToastProps {\n  id: string | number;\n  title: string;\n}\n\nfunction Toast(props: ToastProps) {\n  const { title } = props;\n\n  return (\n    <div className=\"flex items-center shadow-(--pixel-box-shadow) box-shadow-margin bg-background w-full md:max-w-[364px] p-4\">\n      <p className=\"text-sm text-foreground pixel-font\">{title}</p>\n    </div>\n  );\n}\n\nexport { Toast };\n",
+      "content": "import { toast as sonnerToast } from \"sonner\";\nimport \"@/components/ui/pixelact-ui/styles/styles.css\";\n\nexport function toast(toast: string) {\n  return sonnerToast.custom((id) => <Toast id={id} title={toast} />);\n}\n\ninterface ToastProps {\n  id: string | number;\n  title: string;\n}\n\nfunction Toast(props: ToastProps) {\n  const { title } = props;\n\n  return (\n    <div className=\"flex items-center pixel-frame bg-background w-full md:max-w-[364px] p-4\">\n      <p className=\"text-sm text-foreground pixel-font\">{title}</p>\n    </div>\n  );\n}\n\nexport { Toast };\n",
       "type": "registry:component",
       "target": "components/ui/pixelact-ui/toast.tsx"
     },

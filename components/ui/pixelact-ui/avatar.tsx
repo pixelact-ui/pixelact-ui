@@ -13,7 +13,7 @@ const avatarVariants = cva("", {
     },
     variant: {
       default: "",
-      square: "shadow-(--pixel-box-shadow) box-shadow-margin",
+      square: "",
       round: "rounded-full",
     },
     size: {
@@ -38,11 +38,15 @@ const Avatar = forwardRef<
   }
 >(({ className = "", font, variant, size = "medium", ...props }, ref) => {
   const isRound = variant === "round";
+  const isSquare = !variant || variant === "square";
 
   return (
     <div className={cn("relative size-max", className)}>
       <div
-        className="absolute inset-0 w-full h-full pointer-events-none"
+        className={cn(
+          "absolute inset-0 w-full h-full pointer-events-none",
+          isSquare && "pixel-frame"
+        )}
         style={{ zIndex: 10 }}
       >
         {isRound && (

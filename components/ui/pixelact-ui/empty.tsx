@@ -63,14 +63,17 @@ function EmptyMedia({
   return (
     <div
       className={cn(
-        "relative size-max shadow-(--pixel-box-shadow) box-shadow-margin",
+        "relative size-max",
         className
       )}
     >
       <div
         data-slot="empty-icon"
         data-variant={variant}
-        className={cn(emptyMediaVariants({ variant, className }))}
+        className={cn(
+          "pixel-frame",
+          emptyMediaVariants({ variant, className })
+        )}
         {...props}
       />
     </div>

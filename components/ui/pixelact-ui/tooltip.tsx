@@ -11,7 +11,7 @@ import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import "@/components/ui/pixelact-ui/styles/styles.css";
 
 export const tooltipVariants = cva(
-  "bg-background text-foreground shadow-(--pixel-box-shadow) box-shadow-margin rounded-none",
+  "bg-background text-foreground pixel-frame rounded-none",
   {
     variants: {
       font: {

@@ -1,14 +1,42 @@
 .pixel__button {
   position: relative;
-  box-shadow: var(--pixel-box-shadow);
+  isolation: isolate;
+  background-color: transparent;
+  background-image: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--pixel-button-background, transparent);
+    background-image: var(--pixel-frame-image);
+    background-position: var(--pixel-frame-position);
+    background-repeat: var(--pixel-frame-repeat);
+    background-size: var(--pixel-frame-size);
+    clip-path: polygon(
+      var(--box-shadow-width) 0,
+      calc(100% - var(--box-shadow-width)) 0,
+      calc(100% - var(--box-shadow-width)) var(--box-shadow-width),
+      100% var(--box-shadow-width),
+      100% calc(100% - var(--box-shadow-width)),
+      calc(100% - var(--box-shadow-width))
+        calc(100% - var(--box-shadow-width)),
+      calc(100% - var(--box-shadow-width)) 100%,
+      var(--box-shadow-width) 100%,
+      var(--box-shadow-width) calc(100% - var(--box-shadow-width)),
+      0 calc(100% - var(--box-shadow-width)),
+      0 var(--box-shadow-width),
+      var(--box-shadow-width) var(--box-shadow-width)
+    );
+  }
 
   &::after {
     content: "";
     position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 100%;
-    height: 100%;
+    inset: var(--box-shadow-width);
+    pointer-events: none;
   }
 
   &:active {
@@ -17,6 +45,9 @@
 }
 
 .pixel-default__button {
+  --pixel-button-background: white;
+  color: black;
+
   &::after {
     border-right: 4px solid
       color-mix(in hsl, var(--default-inner-border-color) 70%, rgba(0, 0, 0));
@@ -24,11 +55,11 @@
       color-mix(in hsl, var(--default-inner-border-color) 70%, rgba(0, 0, 0));
   }
   &:hover {
-    background-color: var(--default-inner-border-color);
+    --pixel-button-background: var(--default-inner-border-color);
   }
 
   &:active {
-    background-color: color-mix(
+    --pixel-button-background: color-mix(
       in hsl,
       var(--default-inner-border-color) 70%,
       rgb(0, 0, 0)
@@ -37,7 +68,7 @@
 }
 
 .pixel-secondary__button {
-  background-color: var(--color-secondary);
+  --pixel-button-background: var(--color-secondary);
   color: var(--color-secondary-foreground);
 
   &::after {
@@ -48,7 +79,7 @@
   }
 
   &:hover {
-    background-color: color-mix(
+    --pixel-button-background: color-mix(
       in hsl,
       var(--color-secondary) 90%,
       rgb(0, 0, 0)
@@ -56,7 +87,7 @@
   }
 
   &:active {
-    background-color: color-mix(
+    --pixel-button-background: color-mix(
       in hsl,
       var(--color-secondary) 70%,
       rgb(0, 0, 0)
@@ -65,8 +96,8 @@
 }
 
 .pixel-success__button {
-  background-color: var(--success);
-  color: var(--success-foreground);
+  --pixel-button-background: var(--success);
+  color: var(--success-foreground, white);
 
   &::after {
     border-right: 4px solid color-mix(in hsl, var(--success) 70%, rgb(0, 0, 0));
@@ -74,17 +105,25 @@
   }
 
   &:hover {
-    background-color: color-mix(in hsl, var(--success) 90%, rgb(0, 0, 0));
+    --pixel-button-background: color-mix(
+      in hsl,
+      var(--success) 90%,
+      rgb(0, 0, 0)
+    );
   }
 
   &:active {
-    background-color: color-mix(in hsl, var(--success) 70%, rgb(0, 0, 0));
+    --pixel-button-background: color-mix(
+      in hsl,
+      var(--success) 70%,
+      rgb(0, 0, 0)
+    );
   }
 }
 
 .pixel-destructive__button {
-  background-color: var(--destructive);
-  color: var(--destructive-foreground);
+  --pixel-button-background: var(--destructive);
+  color: var(--destructive-foreground, white);
 
   &::after {
     border-right: 4px solid
@@ -94,7 +133,7 @@
   }
 
   &:hover {
-    background-color: color-mix(
+    --pixel-button-background: color-mix(
       in hsl,
       var(--destructive) 90%,
       rgb(77, 77, 77)
@@ -102,7 +141,7 @@
   }
 
   &:active {
-    background-color: color-mix(
+    --pixel-button-background: color-mix(
       in hsl,
       var(--destructive) 70%,
       rgb(77, 77, 77)
@@ -111,7 +150,7 @@
 }
 
 .pixel-warning__button {
-  background-color: var(--warning);
+  --pixel-button-background: var(--warning);
   color: var(--warning-foreground);
 
   &::after {
@@ -122,22 +161,34 @@
   }
 
   &:hover {
-    background-color: color-mix(in hsl, var(--warning) 90%, rgb(32, 32, 32));
+    --pixel-button-background: color-mix(
+      in hsl,
+      var(--warning) 90%,
+      rgb(32, 32, 32)
+    );
   }
 
   &:active {
-    background-color: color-mix(in hsl, var(--warning) 70%, rgb(32, 32, 32));
+    --pixel-button-background: color-mix(
+      in hsl,
+      var(--warning) 70%,
+      rgb(32, 32, 32)
+    );
   }
 }
 
 .pixel-link__button {
-  box-shadow: none;
+  background-image: none;
   color: var(--link);
   margin: 0;
   padding: 0;
 
+  &::before,
+  &::after {
+    display: none;
+  }
+
   &:hover {
-    background-color: transparent;
     color: color-mix(in hsl, var(--link) 70%, rgb(0, 0, 0));
   }
 

@@ -29,7 +29,7 @@ function Calendar({ className, classNames, font, ...props }: CalendarProps) {
   return (
     <ShadcnCalendar
       className={cn(
-        "border-none shadow-(--pixel-box-shadow) box-shadow-margin",
+        "border-none pixel-frame",
         calendarVariants({
           className,
           font,
@@ -47,7 +47,7 @@ function Calendar({ className, classNames, font, ...props }: CalendarProps) {
         ),
         day: cn("relative rounded-none group/day select-none"),
         caption_label: `flex gap-2 p-1  ${
-          hasDropdowns ? "shadow-(--pixel-box-shadow) box-shadow-margin" : ""
+          hasDropdowns ? "pixel-frame" : ""
         }`,
         dropdown_root: cn("relative"),
         months_dropdown: cn("text-foreground p-2"),

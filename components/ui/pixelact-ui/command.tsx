@@ -30,7 +30,7 @@ function Command({
     <ShadcnCommand
       data-slot="command"
       className={cn(
-        "shadow-(--pixel-box-shadow) box-shadow-margin bg-popover text-popover-foreground flex h-full !w-full flex-col overflow-hidden rounded-none",
+        "pixel-frame bg-popover text-popover-foreground flex h-full !w-full flex-col overflow-hidden rounded-none",
         className
       )}
       {...props}

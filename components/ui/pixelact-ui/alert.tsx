@@ -16,7 +16,7 @@ const alertVariants = cva("", {
     variant: {
       default: "bg-card text-card-foreground",
       destructive:
-        "text-destructive shadow-(--pixel-box-shadow-destructive) bg-card [&>svg]:text-current *:data-[slot=alert-description]:text-destructive/90",
+        "text-destructive pixel-frame-destructive bg-card [&>svg]:text-current *:data-[slot=alert-description]:text-destructive/90",
     },
   },
   defaultVariants: {
@@ -36,7 +36,7 @@ function Alert({ children, ...props }: AlertProps) {
     <ShadcnAlert
       {...props}
       className={cn(
-        "relative shadow-(--pixel-box-shadow) box-shadow-margin rounded-none border-none bg-background",
+        "relative pixel-frame rounded-none border-none bg-background",
         alertVariants({ variant, font }),
         className
       )}

@@ -38,7 +38,7 @@ function PopoverContent({ children, font, className, ...props }: PopoverProps) {
   return (
     <ShadcnPopoverContent
       className={cn(
-        "relative bg-card text-foreground border-none rounded-none mt-1 shadow-(--pixel-box-shadow)",
+        "relative bg-card text-foreground border-none rounded-none mt-1 pixel-frame",
         popOverVariants({ font }),
         className
       )}

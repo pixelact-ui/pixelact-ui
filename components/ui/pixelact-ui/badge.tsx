@@ -33,7 +33,7 @@ function Badge({ children, font, variant, ...props }: BadgeProps) {
       <ShadcnBadge
         {...props}
         className={cn(
-          "rounded-none shadow-(--pixel-box-shadow) box-shadow-margin",
+          "rounded-none pixel-frame",
           badgeVariants({ variant, font })
         )}
         variant={variant}

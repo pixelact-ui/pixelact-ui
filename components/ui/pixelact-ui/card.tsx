@@ -39,7 +39,7 @@ function Card({ ...props }: CardProps) {
     <ShadcnCard
       {...props}
       className={cn(
-        "rounded-none border-0 bg-card shadow-(--pixel-box-shadow) box-shadow-margin",
+        "rounded-none border-0 bg-card pixel-frame",
         cardVariants({ font }),
         className
       )}

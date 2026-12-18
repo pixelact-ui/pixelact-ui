@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import "@/components/ui/pixelact-ui/styles/styles.css";
 
 export const menubarVariants = cva(
-  "shadow-(--pixel-box-shadow) box-shadow-margin",
+  "pixel-frame",
   {
     variants: {
       font: {

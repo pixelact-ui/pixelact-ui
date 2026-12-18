@@ -78,7 +78,7 @@ function AlertDialogContent({
       <>
         <ShadcnAlertDialogContent
           className={cn(
-            "rounded-none shadow-(--pixel-box-shadow) box-shadow-margin",
+            "rounded-none pixel-frame",
             alertDialogVariants({ font }),
             className
           )}

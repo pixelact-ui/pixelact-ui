@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import "@/components/ui/pixelact-ui/styles/styles.css";
 
 const pixelTextAreaVariants = cva(
-  "pixel__textarea pixel-font rounded-none shadow-(--pixel-box-shadow) box-shadow-margin transition-colors",
+  "pixel__textarea pixel-frame pixel-font rounded-none transition-colors",
   {
     variants: {
       variant: {

@@ -2,30 +2,112 @@
 
 :root {
   --box-shadow-width: 4px;
-  --pixel-box-shadow: calc(-1 * (var(--box-shadow-width))) 0 0 0 black,
-    var(--box-shadow-width) 0 0 0 black, 0 var(--box-shadow-width) 0 0 black,
-    0 calc(-1 * (var(--box-shadow-width))) 0 0 black;
-  --pixel-box-shadow-destructive: calc(-1 * (var(--box-shadow-width))) 0 0 0
-      var(--destructive),
-    var(--box-shadow-width) 0 0 0 var(--destructive),
-    0 var(--box-shadow-width) 0 0 var(--destructive),
-    0 calc(-1 * (var(--box-shadow-width))) 0 0 var(--destructive);
   --default-inner-border-color: rgb(200, 200, 200);
 }
 
-.dark {
-  --pixel-box-shadow: calc(-1 * (var(--box-shadow-width))) 0 0 0 var(--ring),
-    var(--box-shadow-width) 0 0 0 var(--ring),
-    0 var(--box-shadow-width) 0 0 var(--ring),
-    0 calc(-1 * (var(--box-shadow-width))) 0 0 var(--ring);
+.pixel-frame {
+  --pixel-frame-color: black;
+  --tw-shadow: 0 0 #0000;
+  --pixel-frame-image: linear-gradient(
+      var(--pixel-frame-color),
+      var(--pixel-frame-color)
+    ),
+    linear-gradient(var(--pixel-frame-color), var(--pixel-frame-color)),
+    linear-gradient(var(--pixel-frame-color), var(--pixel-frame-color)),
+    linear-gradient(var(--pixel-frame-color), var(--pixel-frame-color));
+  --pixel-frame-position: center top, center bottom, left center, right center;
+  --pixel-frame-repeat: no-repeat;
+  --pixel-frame-size:
+    max(
+        0px,
+        calc(
+          100% - var(--box-shadow-width) - var(--box-shadow-width)
+        )
+      )
+      var(--box-shadow-width),
+    max(
+        0px,
+        calc(
+          100% - var(--box-shadow-width) - var(--box-shadow-width)
+        )
+      )
+      var(--box-shadow-width),
+    var(--box-shadow-width)
+      max(
+        0px,
+        calc(
+          100% - var(--box-shadow-width) - var(--box-shadow-width)
+        )
+      ),
+    var(--box-shadow-width)
+      max(
+        0px,
+        calc(
+          100% - var(--box-shadow-width) - var(--box-shadow-width)
+        )
+      );
+  background-image: var(--pixel-frame-image);
+  background-position: var(--pixel-frame-position);
+  background-repeat: var(--pixel-frame-repeat);
+  background-size: var(--pixel-frame-size);
+}
+
+.dark .pixel-frame {
+  --pixel-frame-color: var(--ring);
+}
+
+.pixel-frame.pixel-frame-destructive {
+  --pixel-frame-color: var(--destructive);
+}
+
+.pixel-checkbox-fill {
+  position: relative;
+  isolation: isolate;
+  background-color: transparent !important;
+}
+
+.pixel-checkbox-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--pixel-checkbox-background, transparent);
+  background-image: var(--pixel-frame-image);
+  background-position: var(--pixel-frame-position);
+  background-repeat: var(--pixel-frame-repeat);
+  background-size: var(--pixel-frame-size);
+  clip-path: polygon(
+    var(--box-shadow-width) 0,
+    calc(100% - var(--box-shadow-width)) 0,
+    calc(100% - var(--box-shadow-width)) var(--box-shadow-width),
+    100% var(--box-shadow-width),
+    100% calc(100% - var(--box-shadow-width)),
+    calc(100% - var(--box-shadow-width))
+      calc(100% - var(--box-shadow-width)),
+    calc(100% - var(--box-shadow-width)) 100%,
+    var(--box-shadow-width) 100%,
+    var(--box-shadow-width) calc(100% - var(--box-shadow-width)),
+    0 calc(100% - var(--box-shadow-width)),
+    0 var(--box-shadow-width),
+    var(--box-shadow-width) var(--box-shadow-width)
+  );
+}
+
+.dark .pixel-checkbox-fill {
+  --pixel-checkbox-background: color-mix(
+    in oklab,
+    var(--input) 30%,
+    transparent
+  );
+}
+
+.pixel-checkbox-fill[data-state="checked"] {
+  --pixel-checkbox-background: var(--primary);
 }
 
 .pixel-font {
   font-family: "Press Start 2P", system-ui, -apple-system, sans-serif;
   line-height: 1.5;
   letter-spacing: 0.5px;
-}
-
-.box-shadow-margin {
-  margin: var(--box-shadow-width);
 }
